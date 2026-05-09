@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NightFall OS</title>
+    <meta name="theme-color" content="#08090d" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="NightFall OS" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icons/nightfall-icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="crt-overlay" aria-hidden="true"></div>
+    <main class="os-shell" data-phase="night">
+      <header class="topbar">
+        <div class="brand">
+          <span class="status-dot"></span>
+          <div>
+            <strong>NightFall OS</strong>
+            <span id="phaseLabel">noite profunda</span>
+          </div>
+        </div>
+        <nav class="system-actions" aria-label="Controles do sistema">
+          <button type="button" id="focusToggle" aria-pressed="false" title="Modo foco">FOCUS</button>
+          <button type="button" id="glitchButton" title="Forcar glitch">GLITCH</button>
+          <button type="button" id="soundToggle" aria-pressed="false" title="Som ambiente">SOUND</button>
+        </nav>
+      </header>
+
+      <section class="desktop" aria-label="Area de trabalho NightFall OS">
+        <section class="window clock-window">
+          <div class="titlebar">
+            <span>clock.exe</span>
+            <div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+          </div>
+          <div class="clock-face">
+            <p id="dateLine">sexta-feira</p>
+            <h1 id="timeLine">00:00</h1>
+            <div class="phase-meter">
+              <span id="phaseProgress"></span>
+            </div>
+            <p id="phaseHint">A cidade esta quieta. Bom horario para trabalho profundo.</p>
+          </div>
+        </section>
+
+        <section class="window task-window">
+          <div class="titlebar">
+            <span>quests.todo</span>
+            <div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+          </div>
+          <form class="task-form" id="taskForm">
+            <input id="taskInput" type="text" placeholder="Nova tarefa..." autocomplete="off" />
+            <button type="submit" title="Adicionar tarefa">+</button>
+          </form>
+          <ul id="taskList" class="task-list" aria-label="Lista de tarefas"></ul>
+          <div class="task-footer">
+            <span id="taskCount">0 pendentes</span>
+            <button type="button" id="clearDone">limpar feitas</button>
+          </div>
+        </section>
+
+        <section class="window calendar-window">
+          <div class="titlebar">
+            <span>mooncal.sys</span>
+            <div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+          </div>
+          <div class="calendar-head">
+            <button type="button" id="prevMonth" title="Mes anterior">&lt;</button>
+            <strong id="monthLabel">maio 2026</strong>
+            <button type="button" id="nextMonth" title="Proximo mes">&gt;</button>
+          </div>
+          <div class="calendar-grid" id="calendarGrid" aria-label="Calendario mensal"></div>
+        </section>
+
+        <section class="window music-window">
+          <div class="titlebar">
+            <span>tape.deck</span>
+            <div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+          </div>
+          <div class="cassette" aria-hidden="true">
+            <div class="reel"></div>
+            <div class="label">lofi_neon_room.wav</div>
+            <div class="reel"></div>
+          </div>
+          <div class="track-controls">
+            <button type="button" id="prevTrack" title="Faixa anterior">&lt;&lt;</button>
+            <button type="button" id="playTrack" title="Tocar ou pausar">PLAY</button>
+            <button type="button" id="nextTrack" title="Proxima faixa">&gt;&gt;</button>
+          </div>
+          <p id="trackName">Midnight Furnace</p>
+          <div class="equalizer" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </section>
+
+        <section class="window pet-window">
+          <div class="titlebar">
+            <span>pet.bin</span>
+            <div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+          </div>
+          <div class="pet-stage">
+            <div class="pixel-pet" id="pixelPet" role="img" aria-label="Pet virtual pixelado">
+              <span class="ear left"></span>
+              <span class="ear right"></span>
+              <span class="head"></span>
+              <span class="eye left"></span>
+              <span class="eye right"></span>
+              <span class="mouth"></span>
+              <span class="body"></span>
+              <span class="tail"></span>
+            </div>
+          </div>
+          <div class="pet-stats">
+            <label>energia <span id="energyValue">82</span>%</label>
+            <div><span id="energyBar"></span></div>
+            <label>humor <span id="moodValue">calmo</span></label>
+          </div>
+          <button type="button" id="petButton">dar snack</button>
+        </section>
+
+        <section class="window widgets-window">
+          <div class="titlebar">
+            <span>widgets.dat</span>
+            <div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+          </div>
+          <div class="widget-grid">
+            <article>
+              <span>streak</span>
+              <strong id="streakValue">03</strong>
+            </article>
+            <article>
+              <span>foco</span>
+              <strong id="focusValue">25:00</strong>
+            </article>
+            <article>
+              <span>clima</span>
+              <strong id="weatherValue">neon rain</strong>
+            </article>
+            <article>
+              <span>sinal</span>
+              <strong id="signalValue">87%</strong>
+            </article>
+          </div>
+          <div class="terminal-feed" id="terminalFeed" aria-live="polite">
+            <p>&gt; boot complete</p>
+            <p>&gt; nenhum animatronic no corredor</p>
+            <p>&gt; sala lofi sincronizada</p>
+          </div>
+        </section>
+      </section>
+
+      <footer class="dock" aria-label="Dock">
+        <button type="button" data-target="clock-window">CLK</button>
+        <button type="button" data-target="task-window">TODO</button>
+        <button type="button" data-target="calendar-window">CAL</button>
+        <button type="button" data-target="music-window">MIX</button>
+        <button type="button" data-target="pet-window">PET</button>
+        <button type="button" data-target="widgets-window">SYS</button>
+      </footer>
+    </main>
+    <div class="secret-toast" id="secretToast" role="status" aria-live="polite"></div>
+    <script src="script.js"></script>
+  </body>
+</html>

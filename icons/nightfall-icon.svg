@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="NightFall OS icon">
+  <rect width="512" height="512" rx="88" fill="#08090d"/>
+  <path d="M96 104h320v304H96z" fill="#111821" stroke="#5ce1ff" stroke-width="12"/>
+  <path d="M120 132h272v40H120z" fill="#271827"/>
+  <path d="M120 184h272v188H120z" fill="#090d13"/>
+  <path d="M152 216h208M152 256h152M152 296h184" stroke="#57f2a4" stroke-width="16" stroke-linecap="square"/>
+  <path d="M352 296h24v24h-24zM328 320h24v24h-24zM376 320h24v24h-24z" fill="#ff4f8b"/>
+  <path d="M168 84h176v36H168z" fill="#f4cc60"/>
+  <path d="M128 132h24M168 132h24M208 132h24" stroke="#e8edf2" stroke-width="10"/>
+</svg>

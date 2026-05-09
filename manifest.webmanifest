@@ -1,0 +1,27 @@
+{
+  "name": "NightFall OS",
+  "short_name": "NightFall",
+  "description": "Um aplicativo de produtividade indie/dark com relogio, tarefas, calendario, musica ambiente, widgets e pet pixelado.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#08090d",
+  "theme_color": "#08090d",
+  "categories": ["productivity", "utilities"],
+  "icons": [
+    {
+      "src": "icons/nightfall-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Abrir tarefas",
+      "short_name": "Tarefas",
+      "url": "./index.html#tarefas"
+    }
+  ]
+}
